@@ -61,7 +61,9 @@ foreground app may override it. This is standard Android behaviour.
 ## Icon
 
 The tile icon is `ic_screen_lock_rotation` (AOSP / Material Icons,
-Apache 2.0): a tilted phone with a lock and a rotation arrow.
+Apache 2.0): a tilted phone with a lock and a rotation arrow. The launcher
+icon uses the same glyph redrawn at 108dp — transparent background, colored
+foreground, plus a monochrome layer for themed icons.
 
 ## License
 
