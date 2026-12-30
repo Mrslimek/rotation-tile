@@ -1,69 +1,68 @@
 # Rotation Tile
 
-Минимальное приложение для Android: плитка в шторке быстрых настроек (Quick Settings),
-которая каждый раз по тапу переключает ориентацию экрана между вертикальной (0°)
-и горизонтальной (90°).
+A minimal Android app: a Quick Settings tile that toggles the screen
+orientation between portrait (0°) and landscape (90°) on every tap.
 
-Сделано для телефона с неработающими акселерометром и гироскопом — автоповорот
-недоступен, а готовые приложения поворота оказались избыточными.
+Built for a phone with a broken accelerometer and gyroscope — auto-rotate
+doesn't work there, and existing rotation apps felt overkill.
 
-## Как работает
+## How it works
 
-- `RotationTileService` — QS-плитка. Каждый тап читает сохранённое значение
-  `Settings.System.USER_ROTATION` и переключает его между `ROTATION_0` (0°)
-  и `ROTATION_90` (90°), предварительно выключая `ACCELEROMETER_ROTATION`.
-- Состояние плитки отражает закреплённую ориентацию: подпись «Экран 0°» /
-  «Экран 90°», активная плитка — горизонтальная.
-- `MainActivity` — экран-подсказка: запрашивает доступ «Изменение системных
-  настроек» (WRITE_SETTINGS), показывает текущее состояние и умеет вернуть
-  автоповорот.
+- `RotationTileService` — the Quick Settings tile. On each tap it reads the
+  stored `Settings.System.USER_ROTATION` value and flips it between
+  `ROTATION_0` (0°) and `ROTATION_90` (90°), turning auto-rotate
+  (`ACCELEROMETER_ROTATION`) off first.
+- The tile label reflects the locked orientation: "Экран 0°" / "Экран 90°",
+  with the tile active in landscape.
+- `MainActivity` — a small helper screen: it requests the "Modify system
+  settings" access (WRITE_SETTINGS), shows the current state, and can
+  restore auto-rotate.
 
-Для записи настроек нужно одно из разрешений:
+Writing system settings requires one of:
 
-1. `WRITE_SETTINGS` — выдаётся пользователем в системных настройках
-   (кнопка в приложении ведёт туда), либо
-2. `WRITE_SECURE_SETTINGS` — выдаётся один раз через ADB (см. установку).
+1. `WRITE_SETTINGS` — granted by the user in system Settings (the button
+   in the app leads straight there), or
+2. `WRITE_SECURE_SETTINGS` — granted once via ADB (see Installation).
 
-## Установка
+## Installation
 
-Требования для сборки: JDK 17+, Android SDK с platform `android-37` и
-build-tools `37.0.0`. Gradle не нужен: `build.sh` собирает APK напрямую через
-`aapt2` + `javac` + `d8` + `zipalign` + `apksigner` и при отсутствии сам
-создаёт локальный debug-ключ `debug.keystore` (в репозиторий он не входит).
+Building requires JDK 17+ and an Android SDK with platform `android-37`
+and build-tools `37.0.0`. Everything else — Gradle 9.6.1 (via the wrapper)
+and Android Gradle Plugin 9.5.3 with its built-in Kotlin support — is
+downloaded automatically on the first build.
 
 ```bash
-./build.sh
-adb install -r rotation-tile.apk
+./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
 
-# Разрешение на поворот одним из двух способов:
+# Grant rotation access, either way:
 adb shell pm grant com.viktor.rotationtile android.permission.WRITE_SECURE_SETTINGS
-# ...или открыть приложение и нажать «Разрешить поворот экрана».
+# ...or just open the app and tap "Разрешить поворот экрана".
 
-# Добавить плитку в шторку (или перетащить её карандашом редактирования QS):
+# Add the tile to Quick Settings (or drag it there with the QS edit pencil):
 adb shell cmd statusbar add-tile com.viktor.rotationtile/com.viktor.rotationtile.RotationTileService
 ```
 
-> Если переустанавливать APK, подписанный другим ключом, сначала удалите
-> приложение (`adb uninstall com.viktor.rotationtile`) — иначе будет ошибка
-> подписи. После чистой установки разрешение по ADB нужно выдать заново.
+> If you reinstall an APK signed with a different key, uninstall the app
+> first (`adb uninstall com.viktor.rotationtile`), otherwise you'll get a
+> signature mismatch. After a clean install, re-grant the ADB permission.
 
-## Требования
+## Requirements
 
-- Минимум Android 14 (API 34) — используется `TileService.startActivityAndCollapse(PendingIntent)`.
-- Собрано под Android 17 (compile/target SDK 37).
+- Android 14 (API 34) minimum — uses `startActivityAndCollapse(PendingIntent)`.
+- Built for Android 17 (compileSdk/targetSdk 37).
 
-## Ограничения
+## Limitations
 
-Приложения со своей собственной ориентацией (полноэкранное видео, камера и т.п.)
-игнорируют глобальную настройку `USER_ROTATION` — системный поворот всё равно
-переключается, но конкретное приложение может его перекрыть. Это штатное
-поведение Android.
+Apps with their own orientation (fullscreen video, camera, etc.) ignore the
+global `USER_ROTATION` setting: the system rotation still flips, but the
+foreground app may override it. This is standard Android behaviour.
 
-## Иконка
+## Icon
 
-Иконка плитки — `ic_screen_lock_rotation` (AOSP / Material Icons, Apache 2.0):
-наклонённый телефон с замком и стрелкой поворота.
+The tile icon is `ic_screen_lock_rotation` (AOSP / Material Icons,
+Apache 2.0): a tilted phone with a lock and a rotation arrow.
 
-## Лицензия
+## License
 
-Код — MIT (см. `LICENSE`). Иконка — Apache 2.0, см. выше.
+Code — MIT (see `LICENSE`). Icon — Apache 2.0, see above.

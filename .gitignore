@@ -1,6 +1,6 @@
+.gradle/
 build/
 *.apk
 *.idsig
-debug.keystore
-.gradle/
+*.keystore
 local.properties
