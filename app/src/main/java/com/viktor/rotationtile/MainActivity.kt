@@ -31,7 +31,7 @@ class MainActivity : Activity() {
         }
 
         val title = TextView(this).apply {
-            text = "Поворот экрана 0° / 90°"
+            text = "Screen rotation 0° / 90°"
             textSize = 22f
         }
         root.addView(title)
@@ -44,11 +44,11 @@ class MainActivity : Activity() {
 
         val description = TextView(this).apply {
             text =
-                "Плитка «Поворот 0°/90°» в шторке быстрых настроек каждый раз " +
-                    "переключает экран между вертикальным (0°) и горизонтальным (90°). " +
-                    "Автоповорот при этом выключается.\n\n" +
-                    "Как добавить плитку: откройте шторку, нажмите карандаш " +
-                    "(редактирование) и перетащите плитку «Поворот 0°/90°» наверх."
+                "The \"Rotation 0°/90°\" tile in Quick Settings flips the screen " +
+                    "between portrait (0°) and landscape (90°) on every tap. " +
+                    "Auto-rotate is turned off while locked.\n\n" +
+                    "How to add it: open Quick Settings, tap the edit pencil, " +
+                    "and drag the \"Rotation 0°/90°\" tile to the top."
             textSize = 15f
         }
         val descriptionParams =
@@ -65,7 +65,7 @@ class MainActivity : Activity() {
         root.addView(permissionButton, buttonParams)
 
         val autoButton = Button(this).apply {
-            text = "Вернуть автоповорот"
+            text = "Restore auto-rotate"
             setOnClickListener {
                 if (RotationController.hasWriteAccess(this@MainActivity)) {
                     RotationController.restoreAuto(this@MainActivity)
@@ -92,23 +92,23 @@ class MainActivity : Activity() {
         val hasAccess = RotationController.hasWriteAccess(this)
         when {
             !hasAccess -> {
-                statusView.text = "Нет разрешения поворачивать экран."
-                permissionButton.text = "Разрешить поворот экрана"
+                statusView.text = "No permission to rotate the screen."
+                permissionButton.text = "Allow screen rotation"
                 permissionButton.isEnabled = true
             }
             RotationController.isAuto(this) -> {
-                statusView.text = "Сейчас: автоповорот включён."
-                permissionButton.text = "Разрешено"
+                statusView.text = "Now: auto-rotate is on."
+                permissionButton.text = "Allowed"
                 permissionButton.isEnabled = false
             }
             RotationController.isLandscapeLocked(this) -> {
-                statusView.text = "Сейчас: 90° (горизонтально, закреплено)."
-                permissionButton.text = "Разрешено"
+                statusView.text = "Now: 90° (landscape, locked)."
+                permissionButton.text = "Allowed"
                 permissionButton.isEnabled = false
             }
             else -> {
-                statusView.text = "Сейчас: 0° (вертикально, закреплено)."
-                permissionButton.text = "Разрешено"
+                statusView.text = "Now: 0° (portrait, locked)."
+                permissionButton.text = "Allowed"
                 permissionButton.isEnabled = false
             }
         }

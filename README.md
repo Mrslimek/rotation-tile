@@ -12,7 +12,7 @@ doesn't work there, and existing rotation apps felt overkill.
   stored `Settings.System.USER_ROTATION` value and flips it between
   `ROTATION_0` (0°) and `ROTATION_90` (90°), turning auto-rotate
   (`ACCELEROMETER_ROTATION`) off first.
-- The tile label reflects the locked orientation: "Экран 0°" / "Экран 90°",
+- The tile label reflects the locked orientation: "Screen 0°" / "Screen 90°",
   with the tile active in landscape.
 - `MainActivity` — a small helper screen: it requests the "Modify system
   settings" access (WRITE_SETTINGS), shows the current state, and can
@@ -37,7 +37,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 # Grant rotation access, either way:
 adb shell pm grant com.viktor.rotationtile android.permission.WRITE_SECURE_SETTINGS
-# ...or just open the app and tap "Разрешить поворот экрана".
+# ...or just open the app and tap "Allow screen rotation".
 
 # Add the tile to Quick Settings (or drag it there with the QS edit pencil):
 adb shell cmd statusbar add-tile com.viktor.rotationtile/com.viktor.rotationtile.RotationTileService

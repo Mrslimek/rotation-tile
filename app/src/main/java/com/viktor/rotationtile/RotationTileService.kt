@@ -50,27 +50,27 @@ class RotationTileService : TileService() {
         when {
             !RotationController.hasWriteAccess(this) -> {
                 tile.state = Tile.STATE_INACTIVE
-                tile.label = "Поворот 0°/90°"
-                tile.subtitle = "нужно разрешение"
-                tile.stateDescription = "Нет разрешения поворачивать экран"
+                tile.label = "Rotation 0°/90°"
+                tile.subtitle = "permission needed"
+                tile.stateDescription = "No permission to rotate the screen"
             }
             RotationController.isAuto(this) -> {
                 tile.state = Tile.STATE_INACTIVE
-                tile.label = "Поворот"
-                tile.subtitle = "автоповорот"
-                tile.stateDescription = "Автоповорот включён"
+                tile.label = "Rotation"
+                tile.subtitle = "auto-rotate"
+                tile.stateDescription = "Auto-rotate is on"
             }
             RotationController.isLandscapeLocked(this) -> {
                 tile.state = Tile.STATE_ACTIVE
-                tile.label = "Экран 90°"
-                tile.subtitle = "горизонтально"
-                tile.stateDescription = "Экран закреплён горизонтально, 90 градусов"
+                tile.label = "Screen 90°"
+                tile.subtitle = "landscape"
+                tile.stateDescription = "Screen locked to landscape, 90 degrees"
             }
             else -> {
                 tile.state = Tile.STATE_INACTIVE
-                tile.label = "Экран 0°"
-                tile.subtitle = "вертикально"
-                tile.stateDescription = "Экран закреплён вертикально, 0 градусов"
+                tile.label = "Screen 0°"
+                tile.subtitle = "portrait"
+                tile.stateDescription = "Screen locked to portrait, 0 degrees"
             }
         }
         tile.updateTile()
