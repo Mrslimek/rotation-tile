@@ -1,49 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Launcher foreground, drawn natively at 108dp: tilted phone outline,
-     padlock and rotation arrow around it. Scaled to 85% around the center
-     so the whole glyph stays inside the 66dp safe zone. -->
+<!-- Launcher foreground: glyph fitted by bounding-circle math into
+     R=32dp around the icon center (buffer under the safe zone),
+     so the padlock and arrow never cross the mask. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <group
-        android:pivotX="54"
-        android:pivotY="54"
-        android:scaleX="0.85"
-        android:scaleY="0.85">
-        <!-- phone outline, tilted -45 degrees -->
-        <group
-            android:pivotX="54"
-            android:pivotY="52"
-            android:rotation="-45">
-            <path
-                android:pathData="M46,31h16a6,6 0,0 1,6,6v28a6,6 0,0 1,-6,6H46a6,6 0,0 1,-6,-6V37a6,6 0,0 1,6,-6Z"
-                android:fillColor="@android:color/transparent"
-                android:strokeColor="#FF6C5CE7"
-                android:strokeWidth="6.5"
-                android:strokeLineJoin="round" />
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:pivotX="53.76" android:pivotY="51.40"
+        android:scaleX="0.7161" android:scaleY="0.7161"
+        android:translateX="0.24" android:translateY="2.60">
+        <group android:pivotX="54" android:pivotY="52" android:rotation="-45">
+            <path android:pathData="M46,31h16a6,6 0,0 1,6,6v28a6,6 0,0 1,-6,6H46a6,6 0,0 1,-6,-6V37a6,6 0,0 1,6,-6Z" android:fillColor="@android:color/transparent"
+                android:strokeColor="#FF6C5CE7" android:strokeWidth="6.5" android:strokeLineJoin="round" />
         </group>
-        <!-- padlock shackle -->
-        <path
-            android:pathData="M72,28 V23 a5,5 0 0,1 10,0 V28"
-            android:fillColor="@android:color/transparent"
-            android:strokeColor="#FF6C5CE7"
-            android:strokeWidth="6" />
-        <!-- padlock body -->
-        <path
-            android:pathData="M71,26h12a4,4 0,0 1,4,4v8a4,4 0,0 1,-4,4H71a4,4 0,0 1,-4,-4v-8a4,4 0,0 1,4,-4Z"
-            android:fillColor="#FF6C5CE7" />
-        <!-- rotation arc -->
-        <path
-            android:pathData="M24.0,53.0 A30,30 0 0,0 47.8,81.3"
-            android:fillColor="@android:color/transparent"
-            android:strokeColor="#FF6C5CE7"
-            android:strokeWidth="7"
-            android:strokeLineCap="round" />
-        <!-- arrowhead -->
-        <path
-            android:pathData="M55.6,83.0 L44.4,87.8 L47.3,74.1 Z"
-            android:fillColor="#FF6C5CE7" />
+        <path android:pathData="M72,28 V23 a5,5 0 0,1 10,0 V28" android:fillColor="@android:color/transparent"
+            android:strokeColor="#FF6C5CE7" android:strokeWidth="6" />
+        <path android:pathData="M71,26h12a4,4 0,0 1,4,4v8a4,4 0,0 1,-4,4H71a4,4 0,0 1,-4,-4v-8a4,4 0,0 1,4,-4Z" android:fillColor="#FF6C5CE7" />
+        <path android:pathData="M24.0,53.0 A30,30 0 0,0 47.8,81.3" android:fillColor="@android:color/transparent"
+            android:strokeColor="#FF6C5CE7" android:strokeWidth="7" android:strokeLineCap="round" />
+        <path android:pathData="M55.6,83.0 L44.4,87.8 L47.3,74.1 Z" android:fillColor="#FF6C5CE7" />
     </group>
 </vector>
